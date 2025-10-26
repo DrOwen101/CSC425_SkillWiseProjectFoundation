@@ -2,9 +2,9 @@
 
 ## Technology Stack
 - **Node.js (LTS)** with Express.js
-- **PostgreSQL** database with Docker
-- **JWT** authentication with httpOnly cookies
-- **bcrypt** for password hashing
+- **MongoDB Atlas** cloud database with Mongoose ODM
+- **JWT** authentication with access/refresh tokens
+- **bcrypt** for password hashing (12 salt rounds)
 - **Zod** for request validation
 - **pino** for logging
 
