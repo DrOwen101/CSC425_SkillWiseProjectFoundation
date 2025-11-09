@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  firstName     String?        // Optional field for additional user data
+  lastName      String?        // Optional field for additional user data
+  password_hash String         @map("password_hash")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  isRevoked Boolean  @default(false)
+
+  @@map("refresh_tokens")
+}
+
+// Goals table for user-defined learning objectives
+model Goal {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  userId      Int      @map("user_id")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetDate  DateTime? @map("target_date")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("goals")
+  @@index([userId], name: "idx_goals_user_id")
+}
+
+// Challenges model (Prisma)
+model Challenge {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  status      String?  // e.g., open, in-progress, completed
+  difficulty  String?  // e.g., easy, medium, hard
+  createdById Int?    @map("created_by")
+  createdBy   User?   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  goalId      Int?    @map("goal_id")
+  goal        Goal?   @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("challenges")
+  @@index([goalId], name: "idx_challenges_goal_id")
+}
