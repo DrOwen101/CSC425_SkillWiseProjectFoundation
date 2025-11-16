@@ -1,0 +1,100 @@
+
+> skillwise-backend@1.0.0 start
+> node server.js
+
+[2025-11-04 12:38:15.759 -0600] [32mINFO[39m (skillwise-api): [36m🚀 SkillWise API Server running on port 3001[39m
+[2025-11-04 12:38:15.760 -0600] [32mINFO[39m (skillwise-api): [36m📊 Health check available at http://localhost:3001/healthz[39m
+[2025-11-04 12:38:15.760 -0600] [32mINFO[39m (skillwise-api): [36m🌐 API endpoints available at http://localhost:3001/api[39m
+[2025-11-04 12:38:15.760 -0600] [32mINFO[39m (skillwise-api): [36m🔒 Environment: development[39m
+[2025-11-04 12:38:18.707 -0600] [32mINFO[39m (skillwise-api): [36mrequest completed[39m
+    req: {
+      "method": "GET",
+      "url": "/healthz",
+      "headers": {
+        "user-agent": "curl/8.7.1"
+      }
+    }
+    res: {
+      "statusCode": 200
+    }
+    responseTime: 5
+{"level":50,"time":1762281507919,"pid":94150,"hostname":"Emilias-MacBook-Pro.local","name":"skillwise-error-handler","msg":"Development Error:"}
+[2025-11-04 12:38:27.920 -0600] [32mINFO[39m (skillwise-api): [36mrequest completed[39m
+    req: {
+      "method": "GET",
+      "url": "/api/challenges",
+      "headers": {
+        "user-agent": "curl/8.7.1"
+      }
+    }
+    res: {
+      "statusCode": 401
+    }
+    responseTime: 2
+Login attempt for: john@example.com
+{"level":50,"time":1762281514465,"pid":94150,"hostname":"Emilias-MacBook-Pro.local","name":"skillwise-db","msg":"[rwqf5djtoh] Query failed:"}
+Error finding user: database "emiliakubik" does not exist
+Login error: error: database "emiliakubik" does not exist
+    at /Users/emiliakubik/code/CSC425_SkillWiseProjectFoundation/backend/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async Object.query (/Users/emiliakubik/code/CSC425_SkillWiseProjectFoundation/backend/src/database/connection.js:75:20)
+    at async Object.findUserByEmail (/Users/emiliakubik/code/CSC425_SkillWiseProjectFoundation/backend/src/services/userService.js:61:22)
+    at async login (/Users/emiliakubik/code/CSC425_SkillWiseProjectFoundation/backend/src/controllers/authController.js:16:20) {
+  length: 96,
+  severity: 'FATAL',
+  code: '3D000',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postinit.c',
+  line: '890',
+  routine: 'InitPostgres'
+}
+[2025-11-04 12:38:34.466 -0600] [32mINFO[39m (skillwise-api): [36mrequest errored[39m
+    req: {
+      "method": "POST",
+      "url": "/api/auth/login",
+      "headers": {
+        "user-agent": "curl/8.7.1",
+        "content-type": "application/json"
+      }
+    }
+    res: {
+      "statusCode": 500
+    }
+    responseTime: 13
+    err: {
+      "type": "Error",
+      "message": "failed with status code 500",
+      "stack":
+          Error: failed with status code 500
+              at onResFinished (/Users/emiliakubik/code/CSC425_SkillWiseProjectFoundation/backend/node_modules/pino-http/logger.js:114:39)
+              at ServerResponse.onResponseComplete (/Users/emiliakubik/code/CSC425_SkillWiseProjectFoundation/backend/node_modules/pino-http/logger.js:177:14)
+              at ServerResponse.emit (node:events:531:35)
+              at onFinish (node:_http_outgoing:1082:10)
+              at callback (node:internal/streams/writable:766:21)
+              at afterWrite (node:internal/streams/writable:710:5)
+              at afterWriteTick (node:internal/streams/writable:696:10)
+              at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    }
+{"level":50,"time":1762281641975,"pid":94150,"hostname":"Emilias-MacBook-Pro.local","name":"skillwise-error-handler","msg":"Development Error:"}
+[2025-11-04 12:40:41.976 -0600] [32mINFO[39m (skillwise-api): [36mrequest completed[39m
+    req: {
+      "method": "GET",
+      "url": "/api/challenges",
+      "headers": {
+        "user-agent": "axios/1.12.2"
+      }
+    }
+    res: {
+      "statusCode": 401
+    }
+    responseTime: 1
